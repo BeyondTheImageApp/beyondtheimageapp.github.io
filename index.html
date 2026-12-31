@@ -139,7 +139,7 @@ function schedulePhotos(){
   while(next && !photos[next-1].naturalWidth) next=(next+1)%(photos.length+1);
   showFrame(next);
   schedulePhotos();
- },15000);
+ },10000);
 }
 rotation.onclick=()=>{paused=!paused;schedulePhotos()};
 reduced.addEventListener('change',()=>{paused=reduced.matches;schedulePhotos()});
