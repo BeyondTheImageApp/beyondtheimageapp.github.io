@@ -26,6 +26,8 @@
 .memories{position:absolute;inset:0;z-index:-2;background:url(graduation.jpg) 68% 38%/cover}
 .memories img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:85% 32%;opacity:0;transition:opacity 3s ease-in-out}
 .memories img:first-child{object-position:85% 15%}
+.memories img[src="marines.webp"]{object-position:83% 23%}
+.memories img[src="maker.webp"]{object-position:68% 32%}
 .memories img.visible{opacity:1}
 .rotation{position:absolute;z-index:1;top:18px;right:4%;width:42px;height:42px;border-radius:50%;background:#001c14ab;color:#fff;border:1px solid #fff8;line-height:1}
 .rotation:hover{background:#001c14;text-decoration:none}
@@ -38,7 +40,12 @@
 </style></head><body>
 <header><a class="brand" href="./index.html"><img src="signature.svg" alt="">Beyond the Image</a><nav><a href="#how">How it works</a><button data-open="about">About</button><button data-open="privacy">Privacy</button><button class="support" data-open="coffee"><svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9h15v4a7.5 7.5 0 0 1-15 0zM17 9h2a3 3 0 0 1 0 6h-2M1 22h20M7 7c3-2-3-3 0-6m5 6c3-2-3-3 0-6"/></svg>Buy me a coffee</button></nav></header>
 <main><section class="hero">
-<div class="memories" aria-hidden="true"><img src="album.webp" alt="" fetchpriority="low"><img src="lake.webp" alt="" fetchpriority="low"></div>
+<div class="memories" aria-hidden="true">
+ <img src="album.webp" alt="" fetchpriority="low">
+ <img src="marines.webp" alt="" fetchpriority="low">
+ <img src="maker.webp" alt="" fetchpriority="low">
+ <img src="lake.webp" alt="" fetchpriority="low">
+</div>
 <button class="rotation" hidden aria-label="Pause background photos">Ⅱ</button><div class="wrap"><div><h1>Capture the Moment.<br>Share the Meaning.</h1><p class="intro">Record the story behind a photo in your own voice. Share it with the people who matter.</p>
 <section class="quick" aria-labelledby="quick-title">
 <h2 id="quick-title">Before you download</h2>
@@ -106,7 +113,11 @@ function showFrame(index){
  if(frame) photos[frame-1].classList.add("visible");
  else photos.forEach(photo=>photo.classList.remove("visible"));
 }
-photos[1].addEventListener("transitionend",()=>{if(frame===2)photos[0].classList.remove("visible")});
+photos.forEach((photo,i)=>photo.addEventListener('transitionend',event=>{
+ if(event.propertyName==='opacity' && frame===i+1){
+  photos.slice(0,i).forEach(previous=>previous.classList.remove('visible'));
+ }
+}));
 function schedulePhotos(){
  clearTimeout(timer);
  rotation.hidden=!audio.paused || !photos.some(img=>img.naturalWidth);
