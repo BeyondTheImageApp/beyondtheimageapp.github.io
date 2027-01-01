@@ -5,4 +5,9 @@
 <path stroke-width="3" d="M19 97L68 53Q72 49 79 54L105 70M55 79L72 53M76 91L112 66Q119 62 128 68Q150 88 198 81"/>
 <path stroke-width="5" d="M201 79v4m10-12v18m10-30v40m10-52v58m10-79v91m10-67v48m10-38v32m10-23v17m10-11v6"/>
 <path stroke-width="2.8" d="M290 78C292 90 312 67 343 77S421 98 431 67C442 29 387 32 355 72S313 120 293 115"/>
-</g><circle cx="122" cy="39" r="12" fill="url(#g)"/></svg>
+</g><circle cx="122" cy="39" r="12" fill="url(#g)"/><style>.glint{opacity:0;animation:light 15s linear .8s infinite}@keyframes light{0%,20%,100%{opacity:0}2%,18%{opacity:1}}@media(prefers-reduced-motion:reduce){.glint{display:none;animation:none}}</style>
+<defs><radialGradient id="flare"><stop stop-color="#fff"/><stop offset=".32" stop-color="#ffce64" stop-opacity=".9"/><stop offset="1" stop-color="#ffaf28" stop-opacity="0"/></radialGradient></defs>
+<g class="glint">
+<animateMotion begin=".8s" dur="15s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.2;1" keyPoints="0;1;1" path="M76 91L112 66Q119 62 128 68Q150 88 198 81L290 78C292 90 312 67 343 77S421 98 431 67C442 29 387 32 355 72S313 120 293 115"/>
+<circle r="47" fill="url(#flare)"/><path fill="white" d="M0 -36 Q3 -3 33 0 Q3 3 0 36 Q-3 3 -33 0 Q-3 -3 0 -36Z"/><circle r="7" fill="white"/>
+</g></svg>
