@@ -43,6 +43,30 @@ a.os:hover{background:#f4dcae;text-decoration:none}
  .hero:before{height:clamp(270px,80vw,425px);background:linear-gradient(transparent 45%,#383532 100%)}
 }
 @media(prefers-reduced-motion:reduce){.memories img{transition:none}}
+
+.actions{display:flex;gap:22px;flex-wrap:wrap;align-items:center;font-size:17px;font-weight:600;padding:5px 0 40px}
+.get{color:#101f36;background:#e7c17e;border-radius:12px;padding:14px 22px}
+.get:hover{background:#f7dfb5;text-decoration:none}
+#ideas{background:#101f36}
+#ideas .wrap{display:block;padding:clamp(40px,5vw,72px) 0}
+#ideas h2,#downloads{text-align:center}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:38px 0 0}
+.stories article{overflow:hidden;background:#1a2d47;border-radius:16px;box-shadow:inset 0 0 0 1px #eedab520}
+.stories img{display:block;width:100%;height:auto}
+.stories h3{font-size:clamp(25px,2.25vw,32px);line-height:1.13;letter-spacing:-.03em;color:#f1cc88;margin:22px 22px 10px}
+.stories p{margin:0 22px 26px;font-size:17px;line-height:1.55;color:#f6efdf;max-width:none}
+#downloads{border-top:1px solid #dfb96f55;margin:44px auto 0;padding-top:40px}
+#downloads h2{font: bold clamp(30px,3.1vw,44px)/1.12 Georgia;letter-spacing:-.03em;color:#fff6e5;margin:0 auto 24px}
+#downloads .platforms{margin:auto;width:min(100%,940px);grid-template-columns:repeat(4,1fr);text-align:left}
+#downloads .os{background-color:#1a2d47}
+#downloads a.os{background:#e7c17e}
+#downloads a.os:hover{background:#f4dcae}
+#downloads p{margin:24px auto 0;max-width:48em;font-size:17px;color:#ebe2d4}
+#downloads strong{display:block;color:#f1cc88;font-size:20px;margin-bottom:4px}
+@media(max-width:960px){.stories{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#downloads .platforms{grid-template-columns:repeat(2,minmax(0,1fr));max-width:500px}}
+@media(max-width:760px){.actions{padding:0;gap:16px;font-size:15px}.get{padding:12px 15px}.stories{margin-top:26px}}
+@media(max-width:640px){.stories{grid-template-columns:1fr;max-width:490px;margin-inline:auto}.stories h3{font-size:27px;margin-top:18px}.stories p{margin-bottom:22px}}
+@media(max-width:370px){.actions{gap:12px;font-size:14px}.get{padding:12px}.player{max-width:100%}.wave{gap:2px}}
 </style></head><body>
 <header><a class="brand" href="./index.html"><img src="signature.svg" alt="">Beyond the Image</a><nav><a href="#how">How it works</a><button data-open="about">About</button><button data-open="privacy">Privacy</button><button class="support" data-open="coffee"><svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9h15v4a7.5 7.5 0 0 1-15 0zM17 9h2a3 3 0 0 1 0 6h-2M1 22h20M7 7c3-2-3-3 0-6m5 6c3-2-3-3 0-6"/></svg>Buy me a coffee</button></nav></header>
 <main><section class="hero">
@@ -57,13 +81,24 @@ a.os:hover{background:#f4dcae;text-decoration:none}
  <img src="lab.webp" alt="" fetchpriority="low">
 </div>
 <button class="rotation" hidden aria-label="Pause background photos">Ⅱ</button><div class="wrap"><div><h1>Capture the Moment.<br>Share the Meaning.</h1><p class="intro">Tell your story in your own voice, with photos of the moments, projects, and accomplishments that shaped your life.</p>
-<section aria-labelledby="platform-title"><h2 id="platform-title" class="platformTitle">Get Beyond the Image for free</h2><div class="platforms">
+<div class="actions"><a href="#downloads" class="get">Get the free app</a><a href="#ideas">Explore examples ↓</a></div></div>
+<div class="player"><audio preload="metadata" src="graduation.wav"></audio><button class="play" aria-label="Play Graduation Day sample">▶</button><div class="wave" aria-hidden="true"></div><button data-open="story" title="Read sample transcript">Graduation Day</button><time>0:23</time></div></div></section>
+<section id="ideas" aria-labelledby="ideas-title"><div class="wrap"><h2 id="ideas-title">Every Picture Has a Story</h2>
+<div class="stories">
+<article><img src="story-0.jpg" width="619" height="410" loading="lazy" alt="A grandmother and granddaughter looking through a family album"><h3>Preserve Family History</h3><p>Ask Grandma who’s in that old photograph and what happened just before it was taken. Save her answer, laughter and all, with the picture.</p></article>
+<article><img src="story-1.jpg" width="619" height="410" loading="lazy" alt="An older couple sharing a laugh in the garden"><h3>Celebrate a Life</h3><p>Pair favorite photos with music and memories shared by family and friends. Let the slideshow play on a continuous loop during a celebration of life.</p></article>
+<article><img src="story-2.jpg" width="619" height="410" loading="lazy" alt="A typewriter, notebook and old family photographs"><h3>Tell Your Life Story</h3><p>Pick a photo and tell the story as you remember it. Use the transcript as the starting point for a chapter in your memoir.</p></article>
+<article><img src="story-3.jpg" width="619" height="410" loading="lazy" alt="A child blowing out birthday candles surrounded by family"><h3>Celebrate Special Occasions</h3><p>Gather birthday wishes, wedding toasts or graduation memories. Turn the photos and voices into a video for loved ones who couldn’t be there.</p></article>
+<article><img src="story-4.jpg" width="619" height="410" loading="lazy" alt="A woodworker fitting the propeller on a handmade toy airplane"><h3>Share Your Creations</h3><p>Show how a project took shape, from the first sketch to the finished piece. Explain what you tried, what changed and how it works.</p></article>
+<article><img src="story-5.jpg" width="619" height="410" loading="lazy" alt="Two hikers looking out over a blue mountain lake"><h3>Relive Your Adventures</h3><p>Take friends along on your favorite hike. Narrate the climb, the unexpected detour and the moment the lake finally came into view.</p></article>
+</div>
+<section id="downloads" aria-labelledby="platform-title"><h2 id="platform-title" class="platformTitle">Get Beyond the Image for free</h2><div class="platforms">
 <a class="os" href="https://github.com/BeyondTheImageApp/beyondtheimageapp.github.io/releases/download/windows-v0.3/Beyond-the-Image-Setup-0.3.exe"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M2 4l12-1.5V15H2zm14-1.7L30 .5V15H16zM2 17h12v12.5L2 28zm14 0h14v14.5l-14-1.8z"/></svg><div><b>Windows</b><span>Download .exe</span></div></a>
 <div class="os"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="29" height="21" rx="3"/><path d="M2 19h28M13 24l-1 5h8l-1-5M9 29h14"/></svg><div><b>Mac</b><span>Coming soon</span></div></div>
 <div class="os"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="1.5" width="16" height="29" rx="4"/><path d="M14 5h4M14 27h4"/></svg><div><b>iPhone</b><span>Coming soon</span></div></div>
 <div class="os"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="1.5" width="24" height="29" rx="3"/><path d="M13 27h6"/></svg><div><b>iPad</b><span>Coming soon</span></div></div>
-</div></section></div>
-<div class="player"><audio preload="metadata" src="graduation.wav"></audio><button class="play" aria-label="Play Graduation Day sample">▶</button><div class="wave" aria-hidden="true"></div><button data-open="story" title="Read sample transcript">Graduation Day</button><time>0:23</time></div></div></section>
+</div><p><strong>Your memories belong to you.</strong>No subscription, account or cloud storage required. Your photos, recordings and stories stay on your device until you choose to share them.</p></section>
+</div></section>
 <section class="paper" id="how"><div class="wrap"><h2>How it works</h2><div class="grid">
 <article><div class="pic"></div><h3>1. Choose an image</h3><p>Choose a photograph from a family reunion or a scan of your first invention.</p></article>
 <article><div class="pic"></div><h3>2. Tell its story</h3><p>Press Record. How did you get the idea for that invention? What made everyone at the reunion laugh?</p></article>
